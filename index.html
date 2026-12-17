@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaussian Process Regression for Inverse Problems in Linear PDEs</title>
+  <meta name="description" content="Xin Li, Markus Lange-Hegermann and Bogdan Raiță use Gaussian processes to estimate wave speed from noisy measurements of two-dimensional waves.">
+  <meta name="author" content="Xin Li, Markus Lange-Hegermann, Bogdan Raiță">
+  <meta name="keywords" content="Gaussian processes, inverse problems, linear PDEs, commutative algebra, wave equations">
+  <meta name="citation_title" content="Gaussian Process Regression for Inverse Problems in Linear PDEs">
+  <meta name="citation_author" content="Li, Xin">
+  <meta name="citation_author" content="Lange-Hegermann, Markus">
+  <meta name="citation_author" content="Raiță, Bogdan">
+  <meta name="citation_journal_title" content="IFAC-PapersOnLine">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_volume" content="59">
+  <meta name="citation_issue" content="12">
+  <meta name="citation_firstpage" content="196">
+  <meta name="citation_lastpage" content="201">
+  <meta name="citation_doi" content="10.1016/j.ifacol.2025.09.591">
+  <meta name="citation_arxiv_id" content="2502.04276">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gaussian Process Regression for Inverse Problems in Linear PDEs">
+  <meta property="og:description" content="Learning wave speed and reconstructing waves from noisy data with Gaussian process regression.">
+  <link rel="icon" href="static/images/wave.svg">
+  <link rel="preload" href="static/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/project.css">
+  <script defer src="static/js/index.js"></script>
+  <script defer src="static/js/wave.js"></script>
+</head>
+<body id="top">
+  <details class="more-works-container">
+    <summary class="more-works-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-6 10q-.5 1 1 1h14q1.5 0 1-1l-6-10V3M8 14h8"/></svg>
+      More Works
+      <svg class="dropdown-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="more-works-dropdown show">
+      <div class="dropdown-header"><h4>Related papers</h4></div>
+      <div class="works-list">
+        <a class="work-item" href="https://proceedings.mlr.press/v202/harkonen23a.html" target="_blank" rel="noopener">
+          <div class="work-info"><h5>Gaussian Process Priors for Systems of Linear Partial Differential Equations with Constant Coefficients</h5>
+            <span class="work-venue">ICML · 2023</span></div>
+        </a>
+      </div>
+    </div>
+  </details>
+
+  <main id="main-content">
+    <section class="hero publication-header">
+      <div class="hero-body">
+        <div class="container is-max-desktop has-text-centered">
+          <h1 class="title is-1 publication-title">Gaussian Process Regression for<br> Inverse Problems in Linear PDEs</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="mailto:xl572@georgetown.edu" title="Email Xin Li">Xin Li</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="mailto:markus.lange-hegermann@th-owl.de">Markus Lange-Hegermann</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="mailto:br607@georgetown.edu">Bogdan Raiță</a><sup>1</sup></span>
+          </div>
+          <div class="affiliations">
+            <span><sup>1</sup>Georgetown University</span>
+            <span><sup>2</sup>OWL University of Applied Sciences and Arts</span>
+          </div>
+          <p class="venue"><a href="https://doi.org/10.1016/j.ifacol.2025.09.591" target="_blank" rel="noopener">IFAC-PapersOnLine</a> · Vol. 59, Issue 12 · pp. 196–201 · 2025</p>
+          <nav class="publication-links" aria-label="Paper resources">
+            <a href="static/pdfs/paper.pdf" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark" title="Read the paper (PDF, 6 pages)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M8.5 12h7M8.5 16h5"/></svg>Paper
+            </a>
+            <a href="https://arxiv.org/abs/2502.04276" class="button is-normal is-rounded is-dark" target="_blank" rel="noopener" title="arXiv:2502.04276">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 18M20 3 4 21M8 3l12 14"/></svg>arXiv
+            </a>
+            <a href="#results" class="button is-normal is-rounded is-dark">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16l5-6 3 3 6-8"/></svg>Results
+            </a>
+            <a href="#BibTeX" class="button is-normal is-rounded is-dark">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7q-2 0-2 3v2q0 3-3 3 3 0 3 3v2q0 3 2 3h2M15 4h2q2 0 2 3v2q0 3 3 3-3 0-3 3v2q0 3-2 3h-2"/></svg>BibTeX
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero teaser" aria-label="Wave equation demonstration">
+      <div class="container is-max-desktop">
+        <figure class="hero-body">
+          <div id="wave">
+            <canvas aria-label="Animated surface of two perpendicular cosine waves propagating at speed √3."></canvas>
+            <div class="formula"><i>u</i>(<i>x</i>, <i>y</i>, <i>t</i>) = cos(<i>x</i> − √3&thinsp;<i>t</i>) + cos(<i>y</i> − √3&thinsp;<i>t</i>)</div>
+            <div class="formula" hidden><i>u</i>(<i>x</i>, <i>y</i>, <i>t</i>) = cos(3(<i>x</i> − √3&thinsp;<i>t</i>)) + cos(6(<i>y</i> − √3&thinsp;<i>t</i>))</div>
+            <div class="frequency" role="group" aria-label="Wave frequency">
+              <button type="button" aria-pressed="true">Low frequency</button>
+              <button type="button" aria-pressed="false">High frequency</button>
+            </div>
+            <div class="controls">
+              <button type="button" id="play" aria-label="Pause animation">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M5 3h5v18H5zM14 3h5v18h-5z"/><path class="play" d="M5 3v18l16-9z"/></svg>
+              </button>
+              <input id="time" type="range" min="0" max="3.6276" step="0.0001" value="0" aria-label="Simulation time">
+              <output for="time" id="clock" aria-live="off">t = 0.00</output>
+              <button type="button" id="fullscreen" aria-label="Enter full screen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+              </button>
+            </div>
+          </div>
+          <figcaption class="subtitle has-text-centered">
+            Both wave patterns travel at speed √3. How accurately can we recover that speed when the measurements contain noise?
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="abstract">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>This paper introduces a computationally efficient algorithm in systems theory for solving inverse problems governed by linear partial differential equations (PDEs). We model solutions of linear PDEs using Gaussian processes with priors defined based on advanced commutative algebra and algebraic analysis. The implementation of these priors is algorithmic and achieved using the Macaulay2 computer algebra software. An example application includes identifying the wave speed from noisy data for classical wave equations, which are widely used in physics. The method achieves high accuracy while enhancing computational efficiency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Experimental Results</h2>
+        <p class="intro">In the direct problem, the wave speed is known. In the inverse problem, the model must learn the speed while reconstructing the wave. We use Macaulay2 to find the frequencies allowed by the PDE, then build the Gaussian process from sine and cosine functions at those frequencies.</p>
+        <div class="gallery-nav" role="group" aria-label="Choose an experiment">
+          <button aria-pressed="true">Wave prediction</button>
+          <button aria-pressed="false">Prediction error</button>
+          <button aria-pressed="false">Low frequency</button>
+          <button aria-pressed="false">High frequency</button>
+          <button aria-pressed="false">Noisy data</button>
+        </div>
+        <div id="results-carousel" class="carousel results-carousel" aria-live="polite">
+          <figure class="item">
+            <div class="pair">
+              <a href="static/images/Predxyt0.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/Predxyt0.png" alt="Predicted quadratic surface at time zero"><span>t = 0</span></a>
+              <a href="static/images/Predxyt1.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/Predxyt1.png" alt="Predicted quadratic surface with the trough shifted diagonally at time one"><span>t = 1</span></a>
+            </div>
+            <figcaption class="subtitle has-text-centered">The trough of the wave <i>u</i> = (<i>x</i> + <i>y</i> − √3&thinsp;<i>t</i>)² moves diagonally across the plane. From 1,000 noise-free samples, the model estimates a squared speed of 1.5018. The true value is 1.5.</figcaption>
+          </figure>
+          <figure class="item" hidden>
+            <div class="pair">
+              <a href="static/images/DXYT05error.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/DXYT05error.png" alt="Direct prediction error at time 0.5"><span>Known speed</span></a>
+              <a href="static/images/IXYT05error.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/IXYT05error.png" alt="Inverse prediction error at time 0.5"><span>Learned speed</span></a>
+            </div>
+            <figcaption class="subtitle has-text-centered">At <i>t</i> = 0.5, both predictions of the quadratic wave differ from the true surface by about 10<sup>−4</sup>. Learning the speed adds one unknown, yet the errors remain comparable.</figcaption>
+          </figure>
+          <figure class="item" hidden>
+            <div class="pair">
+              <a href="static/images/d3.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/d3.png" alt="Low-frequency prediction error, known speed"><span>Known speed</span></a>
+              <a href="static/images/i3.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/i3.png" alt="Low-frequency prediction error, learned speed"><span>Learned speed</span></a>
+            </div>
+            <figcaption class="subtitle has-text-centered">For the low-frequency wave, the model estimates a squared speed of 3.0002. The true value is 3. The root mean square error rises from 3.067 × 10<sup>−8</sup> with known speed to 5.632 × 10<sup>−5</sup> with learned speed.</figcaption>
+          </figure>
+          <figure class="item" hidden>
+            <div class="pair">
+              <a href="static/images/d36.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/d36.png" alt="High-frequency prediction error, known speed"><span>Known speed</span></a>
+              <a href="static/images/iy36.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/iy36.png" alt="High-frequency prediction error, learned speed"><span>Learned speed</span></a>
+            </div>
+            <figcaption class="subtitle has-text-centered">At high frequencies, fitting all the parameters at once can lead to a local minimum. Estimating the speed first and then fitting the remaining parameters yields a squared speed of 2.9999, close to the true value of 3.</figcaption>
+          </figure>
+          <figure class="item" hidden>
+            <div class="pair">
+              <a href="static/images/ia3noise.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/ia3noise.png" alt="Inverse prediction error with Gaussian noise, low frequency"><span>Low frequency</span></a>
+              <a href="static/images/iy36noise.png" target="_blank" rel="noopener"><img loading="lazy" src="static/images/iy36noise.png" alt="Inverse prediction error with Gaussian noise, high frequency"><span>High frequency</span></a>
+            </div>
+            <figcaption class="subtitle has-text-centered">With Gaussian noise added to the observations, the estimated squared speeds are 2.99989 at low frequency and 2.99999 at high frequency. The true value is 3 in both experiments.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="BibTeX">
+      <div class="container is-max-desktop">
+        <div class="bibtex-header">
+          <h2 class="title">BibTeX</h2>
+          <a class="bib-download" href="static/paper.bib" download="li2025gaussian.bib">Download .bib</a>
+          <button class="copy-bibtex-btn" type="button" aria-label="Copy BibTeX">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+            <span class="copy-text" aria-live="polite">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@article{li2025gaussian,
+  title={Gaussian process regression for inverse problems in linear PDEs},
+  author={Li, Xin and Lange-Hegermann, Markus and Raitǎ, Bogdan},
+  journal={IFAC-PapersOnLine},
+  volume={59},
+  number={12},
+  pages={196--201},
+  year={2025},
+  publisher={Elsevier}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container has-text-centered">
+      <p>This page adapts the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, based on <a href="https://nerfies.github.io/">Nerfies</a>.</p>
+      <p>The website design is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </div>
+  </footer>
+  <a class="scroll-to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></a>
+</body>
+</html>
